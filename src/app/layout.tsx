@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
+
+import "./globals.css";
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Rental Car",
+  description:
+    "A car rental web application built with Next.js, TypeScript, and modern frontend technologies. Browse available vehicles, explore details, and find the perfect car for your journey.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className={manrope.variable}>{children}</body>
+    </html>
+  );
+}
