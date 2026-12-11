@@ -91,6 +91,7 @@ export default function Catalog() {
           <Dropdown
             options={priceOptions}
             value={price}
+            displayValue={price ? `To $${price}` : ""}
             placeholder="Choose a price"
             onChange={setPrice}
           />

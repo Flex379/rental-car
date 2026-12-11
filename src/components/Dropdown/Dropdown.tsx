@@ -8,6 +8,7 @@ interface DropdownProps {
   value: string;
   placeholder: string;
   onChange: (value: string) => void;
+  displayValue?: string;
 }
 
 export default function Dropdown({
@@ -15,6 +16,7 @@ export default function Dropdown({
   value,
   placeholder,
   onChange,
+  displayValue,
 }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -50,7 +52,7 @@ export default function Dropdown({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
       >
-        <span>{value || placeholder}</span>
+        <span>{displayValue || value || placeholder}</span>
         <span className={`${css.arrow} ${isOpen ? css.arrowUp : ""}`} />
       </button>
 
