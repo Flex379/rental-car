@@ -1,40 +1,15 @@
 .header {
-  width: 100%;
-  height: 68px;
-  padding: 24px 120px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff;
+  width: 100%;
+  height: 68px;
+  padding: 24px 120px;
   border-bottom: 1px solid #f2f4f7;
+  background-color: #ffffff;
 }
 
 .logo {
   width: 101px;
   height: 16px;
-}
-
-.navigation {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  height: 20px;
-}
-
-.link {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
-  text-align: center;
-}
-
-.active {
-  color: #00aad4;
-  text-decoration: underline;
-}
-
-.inactive {
-  color: #101828;
-  text-decoration: none;
 }

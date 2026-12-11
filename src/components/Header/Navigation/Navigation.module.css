@@ -1,0 +1,30 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 20px;
+}
+
+.link {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  transition: color 150ms ease;
+}
+
+.active {
+  color: #00aad4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inactive {
+  color: #101828;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #00aad4;
+}

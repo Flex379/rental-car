@@ -25,10 +25,12 @@
 
 .filterGroup:nth-child(1) {
   width: 204px;
+  --dropdown-options-height: 272px;
 }
 
 .filterGroup:nth-child(2) {
   width: 196px;
+  --dropdown-options-height: 188px;
 }
 
 .filterGroup:nth-child(3) {
@@ -42,19 +44,59 @@
   line-height: 16px;
 }
 
-.select {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.selectWrapper {
+  position: relative;
   width: 100%;
   height: 44px;
-  padding: 12px 16px;
+}
+
+.select {
+  width: 100%;
+  height: 44px;
+  padding: 12px 44px 12px 16px;
+  appearance: none;
+  border: none;
   border-radius: 12px;
+  outline: none;
   background-color: #ffffff;
   color: #101828;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.select:hover {
+  background-color: #f7f7f7;
+}
+
+.select:focus-visible {
+  outline: 2px solid #00aad4;
+  outline-offset: 2px;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.selectWrapper::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid #101828;
+  border-bottom: 1.5px solid #101828;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.selectWrapper:focus-within::after {
+  transform: rotate(225deg);
 }
 
 .mileage {
@@ -67,11 +109,16 @@
 }
 
 .mileageField {
-  display: flex;
-  align-items: center;
+  display: block;
   width: 160px;
+  min-width: 0;
+  height: 44px;
   padding: 12px 16px;
+  border: none;
+  outline: none;
+  background-color: transparent;
   color: #101828;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
@@ -81,6 +128,26 @@
   border-right: 1px solid #dadde1;
 }
 
+.mileageField::placeholder {
+  color: #101828;
+  opacity: 1;
+}
+
+.mileageField:focus-visible {
+  outline: 2px solid #00aad4;
+  outline-offset: -2px;
+}
+
+.mileageField::-webkit-inner-spin-button,
+.mileageField::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.mileageField[type="number"] {
+  appearance: textfield;
+}
+
 .searchButton {
   width: 156px;
   height: 44px;
@@ -88,10 +155,22 @@
   border-radius: 12px;
   background-color: #00aad4;
   color: #ffffff;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
   cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.searchButton:hover {
+  background-color: #0095ba;
+}
+
+.searchButton:focus-visible,
+.loadMore:focus-visible {
+  outline: 2px solid #101828;
+  outline-offset: 3px;
 }
 
 .clearButton {
@@ -105,10 +184,16 @@
   border: none;
   background: transparent;
   color: #8d929a;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
   cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.clearButton:hover {
+  color: #101828;
 }
 
 .carsList {
@@ -130,8 +215,30 @@
   border-radius: 12px;
   background-color: transparent;
   color: #101828;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
   cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.loadMore:hover:not(:disabled) {
+  border-color: #0095ba;
+  color: #0095ba;
+}
+
+.loadMore:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.error {
+  margin-top: 40px;
+  color: #d32f2f;
+  font-size: 16px;
+  text-align: center;
 }
