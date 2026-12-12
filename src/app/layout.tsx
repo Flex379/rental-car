@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import TanStackProvider from "@/components/Providers/TanStackProvider";
 import Header from "@/components/Header/Header";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -26,6 +27,7 @@ export default function RootLayout({
         <TanStackProvider>
           <Header />
           {children}
+          <Toaster position="top-right" />
         </TanStackProvider>
       </body>
     </html>

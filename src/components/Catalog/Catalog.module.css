@@ -108,6 +108,11 @@
   background-color: #ffffff;
 }
 
+.mileage:focus-within {
+  outline: 2px solid #00aad4;
+  outline-offset: 2px;
+}
+
 .mileageField {
   display: block;
   width: 160px;
@@ -129,13 +134,8 @@
 }
 
 .mileageField::placeholder {
-  color: #101828;
+  color: #98a2b3;
   opacity: 1;
-}
-
-.mileageField:focus-visible {
-  outline: 2px solid #00aad4;
-  outline-offset: -2px;
 }
 
 .mileageField::-webkit-inner-spin-button,

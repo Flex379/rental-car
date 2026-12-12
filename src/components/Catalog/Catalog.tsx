@@ -13,6 +13,7 @@ import Loader from "@/components/Loader/Loader";
 import EmptyState from "@/components/EmptyState/EmptyState";
 
 import css from "./Catalog.module.css";
+import toast from "react-hot-toast";
 
 export default function Catalog() {
   const [brand, setBrand] = useState("");
@@ -37,18 +38,18 @@ export default function Catalog() {
     : [];
 
   const handleSearch = () => {
+    if (minMileage && maxMileage && Number(minMileage) > Number(maxMileage)) {
+      toast.error("Minimum mileage cannot exceed maximum mileage.");
+      return;
+    }
+
     setAppliedFilters({
       ...(brand && { brand }),
       ...(price && { price: Number(price) }),
-      ...(minMileage && {
-        minMileage: Number(minMileage),
-      }),
-      ...(maxMileage && {
-        maxMileage: Number(maxMileage),
-      }),
+      ...(minMileage && { minMileage: Number(minMileage) }),
+      ...(maxMileage && { maxMileage: Number(maxMileage) }),
     });
   };
-
   const handleReset = () => {
     setBrand("");
     setPrice("");

@@ -1,4 +1,6 @@
 import type {
+  BookingRequest,
+  BookingResponse,
   Car,
   CarsFiltersResponse,
   CarsParams,
@@ -18,5 +20,17 @@ export async function fetchCarsFilters() {
 
 export async function fetchCarById(id: string) {
   const response = await api.get<Car>(`/cars/${id}`);
+  return response.data;
+}
+
+export async function createBookingRequest(
+  carId: string,
+  data: BookingRequest,
+) {
+  const response = await api.post<BookingResponse>(
+    `/cars/${carId}/booking-requests`,
+    data,
+  );
+
   return response.data;
 }

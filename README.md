@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+RentalCar is a modern car rental web application built with Next.js and TypeScript. It allows users to explore available vehicles, find cars using advanced filters, view detailed vehicle information, and submit rental booking requests.
 
-First, run the development server:
+## Features
+
+- **Home Page** — An introductory landing page with a hero section and navigation to the car catalog.
+- **Car Catalog** — Browse available vehicles retrieved from the backend API.
+- **Brand Filtering** — Find vehicles by manufacturer.
+- **Price Filtering** — Filter cars by the selected rental price.
+- **Mileage Filtering** — Search for vehicles using minimum and maximum mileage values.
+- **Combined Filters** — Apply multiple filtering criteria simultaneously.
+- **Pagination** — Load additional vehicles without reloading the page.
+- **Car Details** — View comprehensive information about each vehicle, including specifications, features, rental conditions, and location.
+- **Booking Form** — Submit a rental request directly through the application.
+- **Form Validation** — Validate booking form fields using Formik and Yup.
+- **Notifications** — Receive feedback about successful booking submissions and errors.
+- **Loading Indicators** — Display loading states during asynchronous operations.
+- **Empty States** — Show helpful messages when no vehicles match the selected filters.
+- **Error Handling** — Handle API and data-fetching errors.
+
+## Technologies
+
+- **Next.js** — React framework with App Router.
+- **React** — Component-based user interface.
+- **TypeScript** — Static typing.
+- **TanStack Query** — Server-state management, data fetching, caching, and infinite queries.
+- **Axios** — HTTP requests to the backend API.
+- **CSS Modules** — Component-scoped styling.
+- **Formik** — Form state management.
+- **Yup** — Form validation.
+- **ESLint** — Code quality and consistency.
+
+## Installation
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Getting Started
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Flex379/rental-car.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd rental-car
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open your browser and visit:
+
+   ```text
+   http://localhost:3000
+   ```
+
+### Production Build
+
+To create an optimized production build:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To start the production server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+1. Open the application and explore the home page.
+2. Navigate to the Catalog page.
+3. Browse the available vehicles.
+4. Use the filters to search by brand, rental price, and mileage.
+5. Click **Search** to apply the selected filters or **Clear** to reset them.
+6. Click **Load More** to browse additional vehicles.
+7. Select **Read More** to open a vehicle's detailed information.
+8. Review the vehicle specifications, features, and rental conditions.
+9. Complete the booking form with the required information.
+10. Submit your rental request and wait for the confirmation notification.
 
-To learn more about Next.js, take a look at the following resources:
+## Backend API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The application integrates with the RentalCar backend API to retrieve vehicle data, filtering options, and process booking requests.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+API Documentation:  
+https://car-rental-api.goit.study/api-docs/
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/          # Application routes and layouts
+├── components/   # Reusable UI components
+├── hooks/        # Custom React hooks
+├── lib/          # Shared libraries and configuration
+├── services/     # API services
+├── store/        # Application state management
+└── types/        # TypeScript interfaces and types
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+public/           # Static assets
+```
+
+## Author
+
+**Ilya Kobchenko**
+
+- GitHub: https://github.com/Flex379
+- LinkedIn: https://www.linkedin.com/in/ilii-kobchenko/
+
+---
+
+Developed with Next.js, React, and TypeScript.
